@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Grid Responsive Layout</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --primary-dark: #0a58ca;
+            --accent: #ff6b35;
+        }
+        html, body { height: 100%; }
+        body {
+            display: flex;
+            flex-direction: column;
+            font-family: 'DM Sans', sans-serif;
+        }
+        main { flex: 1 0 auto; }
+        footer { flex-shrink: 0; }
+
+        .nav-check { display: none; }
+        .nav-toggler-label {
+            cursor: pointer;
+            padding: 0.25rem 0.75rem;
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .navbar-collapse { display: flex !important; }
+        }
+        @media (max-width: 767px) {
+            .nav-toggler-label { display: block; }
+            .navbar-collapse {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-dark);
+                padding: 1rem;
+            }
+            .nav-check:checked ~ .navbar-collapse { display: flex !important; }
+            .navbar-nav { flex-direction: column; }
+        }
+        .navbar { box-shadow: 0 2px 12px rgba(0,0,0,0.1); position: relative; }
+        .navbar-brand { font-weight: 700; font-size: 1.25rem; }
+        .nav-link {
+            font-weight: 500;
+            border-radius: 6px;
+            padding: 0.5rem 0.75rem !important;
+            transition: background 0.2s, color 0.2s;
+        }
+        .nav-link:hover { background: rgba(255,255,255,0.15); }
+        .nav-link.active { background: rgba(255,255,255,0.2); }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 50%, #084298 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .hero-banner h1 { font-weight: 700; font-size: 2.25rem; }
+        .hero-banner p { font-size: 1.1rem; opacity: 0.95; }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        .card-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            font-weight: 600;
+            padding: 1rem 1.25rem;
+            border: none;
+        }
+        .card-body { padding: 1.5rem 1.25rem; }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(13, 110, 253, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
+        footer a:hover { color: white; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">My Site</a>
+            <input type="checkbox" id="nav-toggle" class="nav-check">
+            <label for="nav-toggle" class="navbar-toggler nav-toggler-label" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </label>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-banner">
+        <div class="container">
+            <h1>Responsive Layout with Bootstrap Grid</h1>
+            <p class="mb-0">Two columns on desktop, single column on mobile. Clean, modern, and accessible.</p>
+        </div>
+    </div>
+
+    <main class="container py-5">
+        <div class="row g-4">
+            <div class="col-12 col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">Column One</div>
+                    <div class="card-body">
+                        <div class="feature-icon">📦</div>
+                        <h5 class="section-title">Content Block</h5>
+                        <p class="card-text text-muted">On medium and larger screens (≥768px), this displays side by side with the second column. On small screens (mobile), it stacks into a single column for easier reading.</p>
+                        <span class="badge bg-primary">Bootstrap 5</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">Column Two</div>
+                    <div class="card-body">
+                        <div class="feature-icon">📐</div>
+                        <h5 class="section-title">Grid System</h5>
+                        <p class="card-text text-muted">Bootstrap's grid uses 12 columns. <code class="bg-light px-1 rounded">col-md-6</code> means each column takes 6 of 12 (50%) on medium screens and up, and <code class="bg-light px-1 rounded">col-12</code> gives full width on extra-small screens.</p>
+                        <span class="badge bg-secondary">Responsive</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-12">
+                <h4 class="mb-4">Key Features</h4>
+            </div>
+            <div class="col-6 col-md-3 mb-3">
+                <div class="text-center p-3 rounded bg-light">
+                    <div class="fs-3 mb-2">📱</div>
+                    <small class="fw-600">Mobile First</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 mb-3">
+                <div class="text-center p-3 rounded bg-light">
+                    <div class="fs-3 mb-2">🎨</div>
+                    <small class="fw-600">Flexible</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 mb-3">
+                <div class="text-center p-3 rounded bg-light">
+                    <div class="fs-3 mb-2">⚡</div>
+                    <small class="fw-600">Fast</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 mb-3">
+                <div class="text-center p-3 rounded bg-light">
+                    <div class="fs-3 mb-2">♿</div>
+                    <small class="fw-600">Accessible</small>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0">&copy; 2025 My Site. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="me-3">Privacy</a>
+                    <a href="#" class="me-3">Terms</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
